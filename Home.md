@@ -7,6 +7,7 @@ Below is an example of a main.cpp game (refer to the space-shooter project packa
 **main.cpp**
 
 `
+    
     #include "logging/logging.h"
     #include "graphics/window.h"
     #include "core/Game.h"
