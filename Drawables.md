@@ -34,4 +34,6 @@ Sprite* alienShipWithAnimations = new Sprite("alienShip", Vec2(100, 200), Vec2In
 alienShipWithAnimations->AddAnimation("bombStuff", 0, 4, 1000, true, nullptr);
 
 ```
+**An Important Note about Animations** They are built automatically from the size you specify the frames of the animation must be (as of now) in a horizontal strip.
+ 
 Sprites have lots of functions and abilities so check out the [Doxygen Sprite Docs](https://n2d.dev/classnovazero_1_1graphics_1_1_sprite.html) for more info.
