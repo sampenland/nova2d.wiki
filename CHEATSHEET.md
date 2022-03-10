@@ -35,7 +35,7 @@ Timer* timer = new Timer(1000.f, false, *startGame);
 
 ## Tweens
 
-[Tweens](https://n2d.dev/structnovazero_1_1utils_1_1_tween.html) are nice because they allow you to animate a value from a starting value to an ending value along a function within a certain amount of time instead of the usual way (using a rate/speed to animate). Check out these cool [Easing Functions](www.easings.net). All of these have been implemented and can be used to, say, fade the alpha of a Sprite in, making the Sprite appear out of no where and become visible. Or imagine tweening an enemy to walk from X = 0 to X = 200 and then back again. Sound like a simple Mario character AI? Tweens are great for Cut Scenes as well and have such a flexible range of use that in UDRLController.cpp tweens are used for acceleration and deacceleration. Odd ey? Anyway, here's how you use them.
+[Tweens](https://n2d.dev/structnovazero_1_1utils_1_1_tween.html) are nice because they allow you to animate a value from a starting value to an ending value along a function within a certain amount of time instead of the usual way (using a rate/speed to animate). Check out these cool [Easing Functions](https://www.easings.net). All of these have been implemented and can be used to, say, fade the alpha of a Sprite in, making the Sprite appear out of no where and become visible. Or imagine tweening an enemy to walk from X = 0 to X = 200 and then back again. Sound like a simple Mario character AI? Tweens are great for Cut Scenes as well and have such a flexible range of use that in UDRLController.cpp tweens are used for acceleration and deacceleration. Odd ey? Anyway, here's how you use them.
 
 To simply tween a value from 0 to 100 in 1 second:
 
