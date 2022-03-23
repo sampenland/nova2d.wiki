@@ -55,3 +55,46 @@ unsigned int cleanUpID = n2dTweenAdd(false, &x, 0, 100, 1000, false, true, Tween
 // n2dTweenRemove(cleanUpID);
 ```
 **Notice** how you have to pass a reference to x (&x) instead of just x. This allows the Tween Manager to properly change the linked value in the background. Also, it's important to note you must define whether you are using a FLOAT or INT data type. That may be fixed later but as of now, it is required.
+
+## Updaters
+
+Updates are a really simple way to adding a function onto the Game's main loop. In many cases you will be extending a nova2d class that has an Update() method and in those cases you can put your update each frame code inside that method. In other cases you could be creating your own class that needs to have an Update() method in it that's called each frame. 
+
+To do this in nova2d you use the nova2d command: ```n2dAddUpdater(functionToCall, context)```. Below is a small example.
+
+```
+namespace myproject
+{
+    class PlayerController
+    {
+
+    private:
+
+        unsigned int m_CleanUpID = 0;
+
+    public:
+        
+         PlayerController()
+         {
+             // Setup controller code here
+             
+             // Add the updater (returns an ID for clean up)
+             m_CleanUpID = n2dAddUpdater(PlayerController::Update, this);
+         }
+
+         void Update()
+         {
+             // Code gets called every frame now after adding of updater
+         }
+
+         void DestroySelf()
+         {
+              n2dRemoveUpdater(m_CleanUpID);
+         }
+    };
+}
+```
+Above demonstrates a basic use case for an Updater. It is important to note that using the n2dAddUpdater(...) will add the updater to the Scene and not the Game. This means when changing scenes, all the updaters are cleared.
+
+To prevent the updater from being cleared on scene changes, use the alternative nova2d command: 
+```n2dAddUpdaterPersistent(function, context)```. A persistent updater will remain in the game until removed manually. CHANGING SCENES will NOT clear persistent updaters. To remove and clean a persistent updater just use: ```n2dRemovePersistentUpdater(cleanID)``` (works the same as normal updaters).
