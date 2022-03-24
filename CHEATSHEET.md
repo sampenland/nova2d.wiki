@@ -10,6 +10,47 @@ Keep in mind, nova2d has some #defines for common colors. To use them type COLOR
 ## Drawables (Tile, Image, Sprite)
 Refer to the [Drawables](https://github.com/sampenland/nova2d/wiki/Drawables) section
 
+## SQL Built-in scoring
+nova2d comes with an internal easy-to-use, barebones, scoring system which allows you to connect to a mySQL server and adjust scores. Below are a few examples on how to use this system.
+
+Firstly, somewhere in your main.cpp, after you've created your Game object:
+```
+// The parameters are: (databaseName, connectionString, username, password, useNovaSQLScoring)
+// below we set the database to "spaceshooter", then the connection string, username, password, and enable nova2dSQLScoring <- must enable to use
+game.ConfigureSQL("spaceshooter", "tcp://127.0.0.1:3306", "root", "sqlpassword", true);
+```
+
+Then, maybe in your first level (Scene), start the score at 0 by executing this line of code:
+```n2dScoreSet(0);```
+
+And maybe on each enemy death, increase the score by 10 points, shown below:
+```n2dScoreAdd(10);```. You can also get the current score by using the #define ```n2dScore```
+
+Now, using the setup mySQL (which you enabled above), let's add "Sam" with the score of 10,000:
+```
+n2dSQLScoreAdd("Sam", 10000);
+```
+You can also remove scores like so: ```n2dSQLScoreRemove("Sam", 10000);```
+
+Getting the scores so that you can print them out is a bit more complicated but becomes easy once your are familiar with the syntax and how it works. Here is a quick example:
+```
+// Create variables to hold the scores
+// -----
+// Array(vector) of a Struct HighScore which simple has these fields:    ID, PlayerName, PlayerScore
+std::vector<HighScore> highscores;
+unsigned long lowestScore; // Create a variable for lowest score (used to tell if player's score makes top N scores
+n2dSQLScoreTopN(6, highscores, lowestScore); // Top N=6, top 6 scores
+
+// Print all scores
+for(size_t i = 0; i < highscores.size(); i++)
+{
+    Highscore hScore = highscores[i];
+    LOGS(hscore.PlayerName + " : " + tostring(hScore.PlayerScore));
+}
+// -----
+```
+
+
 ## Timers
 Create a [Timer](https://n2d.dev/classnovazero_1_1core_1_1_timer.html).
 
