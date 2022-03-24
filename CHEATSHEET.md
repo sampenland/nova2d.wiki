@@ -1,3 +1,12 @@
+## Colors
+nova2d has a built in Color Manager. Some may find this useful, others may not. You can simply make your own Colors and reference them in any way but I recommend using the Color Manager. It works well when you want to add a bunch of colors for easy access.
+
+Adding a color is as simple as calling the nova2d command: ```n2dAddColor(std::string your_reference_name, std::string colorHexCode, int alpha);```. An example of that goes as follows to add a white color: ```n2dAddColor("white", "ffffff", 255);```. (Alpha is 0-255)
+
+Once colors are added to the engine, they can be retrieved by: ```n2dGetColor(std::string your_reference_name);``` so to get the white color we added above, ```n2dGetColor("white");```
+
+Keep in mind, nova2d has some #defines for common colors. To use them type COLOR_ and if NovaCore.h is included somewhere, you'll get some autocompleted colors.
+
 ## Timers
 Create a [Timer](https://n2d.dev/classnovazero_1_1core_1_1_timer.html).
 
