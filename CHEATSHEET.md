@@ -7,6 +7,9 @@ Once colors are added to the engine, they can be retrieved by: ```n2dGetColor(st
 
 Keep in mind, nova2d has some #defines for common colors. To use them type COLOR_ and if NovaCore.h is included somewhere, you'll get some autocompleted colors.
 
+## Drawables (Tile, Image, Sprite)
+Refer to the [Drawables](https://github.com/sampenland/nova2d/wiki/Drawables) section
+
 ## Timers
 Create a [Timer](https://n2d.dev/classnovazero_1_1core_1_1_timer.html).
 
