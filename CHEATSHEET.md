@@ -1,7 +1,7 @@
 ## Asset Manager
 The asset manager (at this moment) is for loading Textures and Tilemaps. The basic concept is to load a PNG file and add it to a C++ std::Map of <string, Texture*> or <string, Tilemap*>
 
-### Textures:
+### Textures
   Textures can be loaded at anytime, the beginning of your game, or the beginning of a Scene, etc. The way to load a Texture into the Asset Manager goes like this:
 
 ```
@@ -19,7 +19,7 @@ You may not need to go this low-level, as Sprites, Images, and Tiles simply take
 Sprite* player = new Sprite("player", Vec2(0.f, 0.f), Vec2Int(16, 16), 0);
 ```
 
-### Tilemaps:
+### Tilemaps
 Coming soon.
 
 ## Colors
