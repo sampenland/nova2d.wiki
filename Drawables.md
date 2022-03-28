@@ -4,6 +4,9 @@ There are a few types of [Drawables](https://n2d.dev/classnovazero_1_1graphics_1
 * [Image](https://n2d.dev/classnovazero_1_1graphics_1_1_image.html)(low processing cost but not able to be animated)
 * [Sprite](https://n2d.dev/classnovazero_1_1graphics_1_1_sprite.html)(highest processing cost but still quite low - can have multiple animations)
 
+### Asset Manager
+If you are unsure how the 'assetName' works below, refer to the [Asset Manager write-up on the Cheatsheet](https://github.com/sampenland/nova2d/wiki/CHEATSHEET#textures).
+
 ### Tile
 Tiles should be handled by Tilemaps at this time.
 
