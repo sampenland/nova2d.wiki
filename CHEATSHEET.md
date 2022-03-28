@@ -31,6 +31,44 @@ Once colors are added to the engine, they can be retrieved by: ```n2dGetColor(st
 
 Keep in mind, nova2d has some #defines for common colors. To use them type COLOR_ and if NovaCore.h is included somewhere, you'll get some autocompleted colors.
 
+## Controllers
+[Controllers](https://api.n2d.dev/namespacenovazero_1_1controllers.html) are extendable classes that have two main purposes: controlling the player or controlling an object or AI.
+
+### SimpleBulletController
+This controller is great for things like Bullets which shoot in a Linear path. Below is an example on how to use this class (without extending):
+```
+// Syntax:
+// SimpleBulletController(Vec2Int startPosition, Vec2Int endPosition, const float moveUpdateDelay)
+
+// Start at player position and go to top of screen (-32 Y)
+SimpleBulletController* bullet = new SimpleBulletController(Vec2Int(playerPosition.x, playerPosition.y - 32), Vec2Int(playerPosition.x, -32), 4);
+
+// Configure move speed and a Rectangular alive bounds (if bullet goes out of Alive Bounds then it is deleted from the game)
+bullet->Configure(14, Rect(0, 0, Game::s_Width, Game::s_Height));
+
+// Add a bullet sprite
+bullet->AddSprite("player-bullet", bulletCreatePos, Vec2Int(16, 16), 1);
+
+// Use the sprite as the rectangular physics collider
+bullet->ConfigureCollider(bullet->GetSprite(), 0, "player-bullet");
+
+// Create a collision function on the heap using a lambda function
+// this can also be done with a simple function pointer with the type:
+//                           std::function<void(Collision* collision)>
+auto collisionFunction = new auto ([=](Collision* collision) {
+
+	// Use references (aliases)
+	Collider& a = *collision->m_ColliderA;
+	Collider& b = *collision->m_ColliderB;
+
+	// Handle collisions
+
+});
+
+// Assign collision function
+bullet->ConfigureOnCollision(*collisionFunction);
+```
+
 ## Drawables (Tile, Image, Sprite)
 Refer to the [Drawables](https://github.com/sampenland/nova2d/wiki/Drawables) section
 
