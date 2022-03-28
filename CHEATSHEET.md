@@ -1,3 +1,27 @@
+## Asset Manager
+The asset manager (at this moment) is for loading Textures and Tilemaps. The basic concept is to load a PNG file and add it to a C++ std::Map of <string, Texture*> or <string, Tilemap*>
+
+### Textures:
+  Textures can be loaded at anytime, the beginning of your game, or the beginning of a Scene, etc. The way to load a Texture into the Asset Manager goes like this:
+
+```
+// Load texture and add it to the map
+n2dAssetsLoadAndAddTexture("player", "res/player.png");
+```
+To use a texture, you can grab a pointer to the Texture like so:
+```
+// This is the way to get a texture
+SDL_Texture* playerTexture = n2dAssetsGetTexture("player");
+```
+You may not need to go this low-level, as Sprites, Images, and Tiles simply take in the AssetName, which in the case above is "player". So to make a Sprite using that stored texture (after the n2dAssetsLoadAndAddTexture() command) would look like this:
+```
+// create player sprite at position (0, 0) with size (16, 16) on the 0th draw layer.
+Sprite* player = new Sprite("player", Vec2(0.f, 0.f), Vec2Int(16, 16), 0);
+```
+
+### Tilemaps
+Coming soon.
+
 ## Colors
 nova2d has a built in Color Manager. Some may find this useful, others may not. You can simply make your own Colors and reference them in any way but I recommend using the Color Manager. It works well when you want to add a bunch of colors for easy access.
 
