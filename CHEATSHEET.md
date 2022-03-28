@@ -19,7 +19,7 @@ You may not need to go this low-level, as Sprites, Images, and Tiles simply take
 Sprite* player = new Sprite("player", Vec2(0.f, 0.f), Vec2Int(16, 16), 0);
 ```
 
-### Tilemaps
+### Tilemaps:
 Coming soon.
 
 ## Colors
