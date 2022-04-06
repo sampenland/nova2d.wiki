@@ -14,4 +14,6 @@ At this point you have everything you need, and Visual Studio is setup to build 
 
   4. It is recommended to use the 'empty-project' project and rename it to be your project, as all the includes and libraries are already setup and the project has nova-zero as a dependency which means if you decide to make a nova2d source change, nova2d will be rebuilt before your project.
 
+  * You might want to take not of the LINKER command line for game projects: ```/NODEFAULTLIB:msvcrt.lib ```
+
 These steps may change in the future, if you experience problems please post them [here on the Forums](https://n2d.dev/forums/index.php/community-forums/).
