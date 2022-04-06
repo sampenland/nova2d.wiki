@@ -10,7 +10,7 @@ Steps:
   
 At this point you have everything you need, and Visual Studio is setup to build correctly BUT your projects WILL NOT RUN until you have placed the required binaries into your \bin\** output folders.
 
-  3. To get all your projects working, BUILD the entire Solution. This will fail, but will create all your bin\ (output) folders. Next you will need to copy the files in ```nova2d\nova2d\Dependencies\PublishRequires\Debug``` into your bin output folders, such as: ```..\nova2d\nova2d\bin\empty-project\Debug```. Same for Release, when you need them.
+  3. To get all your projects working, BUILD the entire Solution. This will fail, but will create all your bin\ (output) folders. Next you will need to copy the files in ```nova2d\nova2d\Dependencies\PublishRequires\Debug``` into your bin output folders, such as: ```..\nova2d\nova2d\bin\empty-project\Debug```. Same for Release, when you need them. Inside the 'PublishRequires' is many the required DLLs and default 'res' folder (required or nova2d will crash as it needs those fonts). Also, the C++ Runtimes are in there meaning you don't have to worry about your target audience not having the c++ runtime dlls.
 
   4. It is recommended to use the 'empty-project' project and rename it to be your project, as all the includes and libraries are already setup and the project has nova-zero as a dependency which means if you decide to make a nova2d source change, nova2d will be rebuilt before your project.
 
