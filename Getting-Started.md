@@ -16,6 +16,6 @@ At this point you have everything you need, and Visual Studio is setup to build 
 
   * You might want to take not of the LINKER command line for game projects: ```/NODEFAULTLIB:msvcrt.lib ```
 
-  * Also, mySQL is not compiled by default, to compile it define ```NOVA_MYSQL``` in your project.
+  * Also, mySQL is not compiled by default, to use the pre-built novaSQL you will have to compile nova2d with the define ```NOVA_MYSQL``` set. This decision was made to reduce file size. The novaSQL in convenient but isn't worth the size bloating under most cases. I will address this issue and see about reducing the size of the mySQL library.
 
 These steps may change in the future, if you experience problems please post them [here on the Forums](https://n2d.dev/forums/index.php/community-forums/).
