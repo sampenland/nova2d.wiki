@@ -16,4 +16,6 @@ At this point you have everything you need, and Visual Studio is setup to build 
 
   * You might want to take not of the LINKER command line for game projects: ```/NODEFAULTLIB:msvcrt.lib ```
 
+  * Also, mySQL is not compiled by default, to compile it define ```NOVA_MYSQL``` in your project.
+
 These steps may change in the future, if you experience problems please post them [here on the Forums](https://n2d.dev/forums/index.php/community-forums/).
