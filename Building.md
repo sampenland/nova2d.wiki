@@ -1,4 +1,3 @@
-## Note
 This page is currently in progress and in most cases will probably not work. It is a place for me to collect my thoughts and take notes on steps I am taking to achieve certain goals.
 
 ### Building to Web
