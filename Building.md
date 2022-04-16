@@ -2,6 +2,8 @@ This page is currently in progress and in most cases will probably not work. It 
 
 ### Building to Web
 - Build novalib.a using ```makefile``` located in nova2d/nova-zero/src/makefile. 
+    - make
+    - make library
 - Box2d.a is already built and located in nova2d/box2d/box2d.a
 - Make sure all your resources/assets/images/sounds are located in a 'res' folder inside the same folder as the makefile you create in the next step
 - Inside your project create a makefile similar to the one below:
