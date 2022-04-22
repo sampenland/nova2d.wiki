@@ -72,6 +72,32 @@ bullet->ConfigureOnCollision(*collisionFunction);
 ## Drawables (Tile, Image, Sprite)
 Refer to the [Drawables](https://github.com/sampenland/nova2d/wiki/Drawables) section
 
+## GUI
+Drawing to the built-in Dear ImGUI UI is quite simple. Two steps are required:
+* Create a function that uses ImGUI commands to draw your UI
+* Add a GUIUpdater to call that function at the correct time inside the Game Loop
+Below is a very simple Example:
+```
+        void MainScene::Start()
+	{
+		m_GUICleanID = n2dAddGUIUpdater(MainScene::DrawGUI, this);
+	}
+
+	void MainScene::DrawGUI()
+	{
+		ImGui::Begin("Create a New Window");
+
+		ImGui::Text("Draw some text in that window.");
+
+		ImGui::End();
+	}
+
+        void MainScene::DestroySelf()
+        {
+               n2dRemoveGUIUpdater(m_GUICleanID);
+        }
+```
+
 ## SQL Built-in scoring
 nova2d comes with an internal easy-to-use, barebones, scoring system which allows you to connect to a mySQL server and adjust scores. Below are a few examples on how to use this system.
 
