@@ -8,13 +8,56 @@ The general steps for creating a collision are:
 * Add a new collision that passes those two PhyBase objects into a Collision Manager along with two functions, an OnEnter and OnExit function. OnEnter for when the collision begins and an OnExit for when the collision is done.
 
 ## Referencing
-When it comes to collisions, you may have object A that collides with object B. The syntax for adding such a collision is:
+When it comes to collisions, you will have object A that collides with object B. The syntax for adding such a collision is:
 ```
 PhyCollision* n2dAddCollision(PhyBase* self, PhyBase* other,
 	std::function<void(PhyBase* a, PhyBase* b)> onEnter, 
 	std::function<void(PhyBase* a, PhyBase* b)> onExit);
 ```
-This means you MUST know the object A and object B at the time of 
+This means you MUST know the object A and object B at the time of creating the collision. This may not always be the case, though. Take this for example:
+```
+You make a Player object on the creation of a Scene/Level.
+You make a class for Enemy and inside that class you make your physical object (A PhyBase derived object) but do not create the Enemy yet.
+```
+Now you want a controller to create new Enemies every so often. How do you make the Player collide with an Enemy? Here is an example on how to create that collision:
+
+``` 
+class Player
+{
+private:
+public:
+    Player()
+    {
+        m_Collider = PhySensor(...);
+
+        // Add the collider to global Reference Manager so it can
+        // be seen by Enemy
+        n2dReferenceAdd("player-collider", m_Collider);
+    }
+};
+
+class Enemy 
+{
+private:
+public:
+    Enemy()
+    {
+         PhySensor* m_Collider = new PhySensor(...);
+             
+         // MUST be called after the reference was added
+         PhySensor* m_PlayerCollider = (PhySensor*)n2dReferenceGet("player-collider"); // gets collider
+
+         // Create collision
+         n2dAddCollision(m_Collider, m_PlayerCollider, 
+    }
+
+    void PlayerCollide(PhyBase* aSelf, PhyBase* bPlayer) // order (aSelf, bPlayer) from n2dAddCollision order
+    {
+        Enemy* self = (Enemy*)aSelf->GetUserData(); // Get back full Enemy class
+        Player* player = (Player*)bPlayer->GetUserData(); // Get back full Player class
+    }
+};
+```
 
 ## Single, two-way Collisions
 
