@@ -14,7 +14,11 @@ PhyCollision* n2dAddCollision(PhyBase* self, PhyBase* other,
 	std::function<void(PhyBase* a, PhyBase* b)> onEnter, 
 	std::function<void(PhyBase* a, PhyBase* b)> onExit);
 ```
-This means you MUST know the object A and object B at the time of creating the collision. This may not always be the case, though. Take this for example:
+This means you MUST know the object A and object B at the time of creating the collision. This may not always be the case, though. Read on into Single, two-way Collisions for example on how to setup a Collision for two PhyBase derived objects. 
+
+## Single, two-way Collisions
+
+Take this for example:
 ```
 You make a Player object on the creation of a Scene/Level.
 You make a class for Enemy and inside that class you make your physical object (A PhyBase derived object) but do not create the Enemy yet.
@@ -48,19 +52,28 @@ public:
          PhySensor* m_PlayerCollider = (PhySensor*)n2dReferenceGet("player-collider"); // gets collider
 
          // Create collision
-         n2dAddCollision(m_Collider, m_PlayerCollider, 
+         // Refer to CHEATSHEET for info on n2dMakeFunc
+         // We use n2dMakeFuncArgs2 because we will be calling a function with the arguments: (PhyBase* a, PhyBase* b).
+         n2dAddCollision(m_Collider, m_PlayerCollider, n2dMakeFuncArgs2(Enemy::PlayerCollide, this), n2dMakeFuncArgs2(Enemy::PlayerEndCollide, this));
     }
 
     void PlayerCollide(PhyBase* aSelf, PhyBase* bPlayer) // order (aSelf, bPlayer) from n2dAddCollision order
     {
         Enemy* self = (Enemy*)aSelf->GetUserData(); // Get back full Enemy class
         Player* player = (Player*)bPlayer->GetUserData(); // Get back full Player class
+
+        self->ExplodeAndDie();
+        player->Damage(10);
+
+    }
+
+    void PlayerEndCollide(PhyBase* aSelf, PhyBase* bPlayer) // order (aSelf, bPlayer) from n2dAddCollision order
+    {
+        // If you need to do anything at the end of collision
+        // keep in mind that (in this example) the Enemy and Player may no longer exist
     }
 };
 ```
-
-## Single, two-way Collisions
-
 
 ## Group Collisions
 
