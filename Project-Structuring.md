@@ -1,7 +1,7 @@
 ## Creating a new project
 This should be easy enough, you use the EmptyProject project within the nova2d Visual Studio (2019+) solution. On each release, this should be a cleared project for you. During development though, this project may contain files/folders from How-to Videos.
 
-## The Game Object
+## The Game Structure
 You project should be structured like this example, although it is not required.
 - res
 - src
