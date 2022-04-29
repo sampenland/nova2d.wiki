@@ -13,7 +13,7 @@ So to create a simple system:
 // only allow 6 particles at max and have a particle collision size of 4 and we'll draw the particles on 
 // the 2nd Draw Layer
 
-n2dAddParticleSystem("particle", Vec2Int(16, 16), "jetfire", 6, 4, 2);
+ParticleSystem* myPSystem = n2dAddParticleSystem("particle", Vec2Int(16, 16), "jetfire", 6, 4, 2);
 ```
 
 ## Creation of Particles
