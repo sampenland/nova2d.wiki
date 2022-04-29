@@ -21,7 +21,8 @@ ParticleSystem* myPSystem = n2dAddParticleSystem("particle", Vec2Int(16, 16), "j
 As of now there are only two ways to emit particles: simply create at position with a velocity or create at position with a burst angle range (ex: 80, 100 would burst mostly upwards with a 20 degree deviation).
 
 The syntax for these are:
-```n2dBurstParticles()```
+```particleSystem->BurstParticles(...)```
+```n2dBurstParticles(...)```
 
 One thing to note is the argument passed in: customFilter. This argument means that the particles will NOT collide with anything unless told to using contactFiltering which is only half implemented at this moment.
 
