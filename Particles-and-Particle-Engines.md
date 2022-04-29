@@ -22,5 +22,5 @@ The syntax for these are:
 
 One thing to note is the argument passed in: customFilter. This argument means that the particles will NOT collide with anything unless told to using contactFiltering which is only half implemented at this moment.
 
-### This will be updated as the Particle Systems mature.
+_This will be updated as the Particle Systems mature._
 
