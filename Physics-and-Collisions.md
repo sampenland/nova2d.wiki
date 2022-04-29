@@ -33,7 +33,7 @@ private:
 public:
     Player()
     {
-        m_Collider = PhySensor(...);
+        m_Collider = new PhySensor(...);
         m_Collider->SetUserData(this);
 
         // Add the collider to global Reference Manager so it can
