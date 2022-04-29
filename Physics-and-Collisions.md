@@ -77,6 +77,27 @@ public:
     }
 };
 ```
-
 ## Group Collisions
 Coming Soon...
+
+## Important Notes
+You WILL NOT be able to call some functions during the Box2D physics world step, but there is a simple solution to this in nova2d. Simply make a short timer to delay the call of the function to the next frame, like so:
+```
+// Taken from a test-project
+void Play::RocketHitMiniAlien(PhyBase* a, PhyBase* b)
+{
+	MiniAlien* mini = (MiniAlien*)a->GetUserData();
+	Rocket* rocket = (Rocket*)b->GetUserData();
+
+	Vec2 explosionPosition = mini->GetPosition();
+	mini->DestroySelf();
+	rocket->DestroySelf();
+
+        // Timer with a lambda, as long as the second (loop) argument is false, the Timer will clean
+        // up automatically after the function is called. This 10 millisecond delay waits until 
+        // the next frame to call the function.
+	Timer* t = new Timer(10, false, [=]() {
+		m_Exploder->BurstParticles(20, explosionPosition , 20, false);
+	});
+}
+```
