@@ -1,4 +1,4 @@
-## Creation
+## Creation of Particle System
 How to create a Particle Engine is quite simple, the syntax goes as follows:
 
 ```
@@ -15,6 +15,8 @@ So to create a simple system:
 
 n2dAddParticleSystem("particle", Vec2Int(16, 16), "jetfire", 6, 4, 2);
 ```
+
+## Creation of Particles
 
 As of now there are only two ways to emit particles: simply create at position with a velocity or create at position with a burst angle range (ex: 80, 100 would burst mostly upwards with a 20 degree deviation).
 
