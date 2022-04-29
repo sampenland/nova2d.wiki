@@ -9,8 +9,9 @@ ParticleSystem* n2dAddParticleSystem(const std::string& assetName, Vec2Int size,
 So to create a simple system:
 ```
 // Create a particle system which uses the Asset Manager asset "particle" (Refer to CHEATSHEET for Asset Manager help)
-// which has a size of 16x16 and we will call the system (for later reference) "jetfire". We will only allow 6 particles at max
-// and have a particle collision size of 4 and we'll draw the particles on the 2nd Draw Layer
+// which has a size of 16x16 and we will call the system (for later reference) "jetfire". We will 
+// only allow 6 particles at max and have a particle collision size of 4 and we'll draw the particles on 
+// the 2nd Draw Layer
 
 n2dAddParticleSystem("particle", Vec2Int(16, 16), "jetfire", 6, 4, 2);
 ```
