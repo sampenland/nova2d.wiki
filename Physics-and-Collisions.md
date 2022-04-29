@@ -3,11 +3,14 @@ Physics in nova2 is a bit different than other game engines. At this point in ti
 
 ## Overview on a Collision
 The general steps for creating a collision are:
-* Create a PhyBase derived object (PhySprite, PhySensor, PhySimpleWeakAI, PhySimpleFollower)
-* Create another PhyBase derived object
+* Create a PhyBase derived object (PhySprite, PhySensor, PhySimpleWeakAI, PhySimpleFollower) and attach UserData
+* Create another PhyBase derived object and attach UserData
 * Add a new collision that passes those two PhyBase objects into a Collision Manager along with two functions, an OnEnter and OnExit function. OnEnter for when the collision begins and an OnExit for when the collision is done.
 
-## Referencing
+## User Data
+Any PhyBase derived object has the ability to store a ```void*``` to some data. In most cases it will be a class. Use ```SetUserData(data);``` as shown below to keep track of things. Below the Player class and the Enemy class are tracked so that we can call functions during a collision. This is important as those functions aren't accessible in a casted (PhyBase*) class which happens during a collision. It's fairly simple, in a lot of cases your code will simply be: ```SetUserData(this);```. Read on for examples. 
+
+## Referencing and Single, two-way Collisions
 When it comes to collisions, you will have object A that collides with object B. The syntax for adding such a collision is:
 ```
 PhyCollision* n2dAddCollision(PhyBase* self, PhyBase* other,
@@ -15,8 +18,6 @@ PhyCollision* n2dAddCollision(PhyBase* self, PhyBase* other,
 	std::function<void(PhyBase* a, PhyBase* b)> onExit);
 ```
 This means you MUST know the object A and object B at the time of creating the collision. This may not always be the case, though. Read on into Single, two-way Collisions for example on how to setup a Collision for two PhyBase derived objects. 
-
-## Single, two-way Collisions
 
 Take this for example:
 ```
@@ -33,6 +34,7 @@ public:
     Player()
     {
         m_Collider = PhySensor(...);
+        m_Collider->SetUserData(this);
 
         // Add the collider to global Reference Manager so it can
         // be seen by Enemy
@@ -47,6 +49,7 @@ public:
     Enemy()
     {
          PhySensor* m_Collider = new PhySensor(...);
+         m_Collider->SetUserData(this);
              
          // MUST be called after the reference was added
          PhySensor* m_PlayerCollider = (PhySensor*)n2dReferenceGet("player-collider"); // gets collider
@@ -76,5 +79,4 @@ public:
 ```
 
 ## Group Collisions
-
-n2dAddCollision("mini-aliens", "rockets", n2dMakeFuncArgs2(Play::RocketHitMiniAlien, this), nullptr);
+Coming Soon...
