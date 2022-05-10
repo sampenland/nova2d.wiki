@@ -21,4 +21,7 @@ all:
 	$(CPP) $(CPPFLAGS) $(I1) $(I2) $(SRCS) -o index.html
 ```
 
-Test by running "emrun .\index.html"
+Test by running "emrun .\index.html" or loading to webpage.
+
+If building to web fails with unknown module "requests" try:
+```C:\path-to-emsdk-python.exe -m pip install request```
