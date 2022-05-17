@@ -1,1 +1,1 @@
-[nova2d Home Page](https://n2d.dev/)  |  [Getting Started](https://github.com/sampenland/nova2d/wiki/Getting-Started)  |  [Cheatsheet](https://github.com/sampenland/nova2d/wiki/CHEATSHEET)  |  [API](https://api.n2d.dev/namespaces.html)  |  [Forums](https://forums.n2d.dev/)
+[sampenland Home Page](https://sampenland.com)  |  [Getting Started](https://github.com/sampenland/nova2d/wiki/Getting-Started)  |  [Cheatsheet](https://github.com/sampenland/nova2d/wiki/CHEATSHEET)  |  [API](https://api.n2d.dev/namespaces.html)  |  [Forums](https://forums.n2d.dev/)
